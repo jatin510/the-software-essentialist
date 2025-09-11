@@ -7,7 +7,7 @@ export const MainPage = () => {
     const posts: Array<Post> = [
         {
             title: 'abstraction',
-            dateCreated: '22/10/2025',
+            dateCreated: '10.02.2024',
             memberPostedBy: {
                 user: {
                     username: 'ben'

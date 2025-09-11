@@ -1,6 +1,6 @@
 import React from 'react';
 import logo from "../assets/dddforumlogo.png";
-import { Link } from"react-router-dom";
+import { Link, useLocation } from"react-router-dom";
 
 const Logo = () => (
     <div id="app-logo">
@@ -12,14 +12,14 @@ const TitleAndSubmission = () => (
     <div id="title-container">
         <h1>Domain-Driven Designers</h1>
         <h3>Where awesome domain driven designers are made</h3>
-        <Link to="/submit">submit</Link>
+        <Link to={"/submit"}>submit</Link>
     </div>
 );
 
 const HeaderActionButton = ({user}: {user: any}) => (
     <div id="header-action-button">
         {
-        user ? (
+        false ? (
             <div>
                 <div>{user.username}</div>
                 <u>
@@ -37,7 +37,9 @@ const HeaderActionButton = ({user}: {user: any}) => (
          return pathName !== "/join"
     };
 
-    export const Header = ({pathName}:{pathName: string}) => {
+    export const Header = ({}) => {
+          const location = useLocation();
+
         return (
             <header id="header" className="flex align-center">
                 <Logo />

@@ -4,7 +4,7 @@ import { Header } from './header';
 
 export const Layout = ({ children }: any) => (
     <>
-        <Header pathName='' />
+        <Header />
             <Content>
                 {children}
             </Content>
