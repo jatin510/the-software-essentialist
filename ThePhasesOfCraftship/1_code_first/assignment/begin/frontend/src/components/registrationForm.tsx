@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { RegistrationInput } from "../model/RegistionInput";
+import type { RegistrationInput } from "../model/registrationInput";
 
 interface RegistrationFormProps {
     onSubmit: (formDetails: RegistrationInput) => void;

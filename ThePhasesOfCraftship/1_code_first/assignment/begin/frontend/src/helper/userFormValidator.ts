@@ -1,4 +1,4 @@
-import type { RegistrationInput } from "../model/RegistionInput";
+import type { RegistrationInput } from "../model/registrationInput";
 
 type ValidationResult = {
   success: boolean;

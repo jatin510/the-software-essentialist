@@ -1,6 +1,7 @@
 import React from 'react';
 import logo from "../assets/dddforumlogo.png";
 import { Link, useLocation } from"react-router-dom";
+import { useUser, type UserData } from '../context/userContext';
 
 const Logo = () => (
     <div id="app-logo">
@@ -16,10 +17,10 @@ const TitleAndSubmission = () => (
     </div>
 );
 
-const HeaderActionButton = ({user}: {user: any}) => (
+const HeaderActionButton = ({ user }: { user: UserData | null }) => (
     <div id="header-action-button">
         {
-        false ? (
+        user ? (
             <div>
                 <div>{user.username}</div>
                 <u>
@@ -38,7 +39,11 @@ const HeaderActionButton = ({user}: {user: any}) => (
     };
 
     export const Header = ({}) => {
-          const location = useLocation();
+        const location = useLocation();
+        const { user } = useUser();
+            console.log(user)
+
+
 
         return (
             <header id="header" className="flex align-center">
@@ -46,7 +51,7 @@ const HeaderActionButton = ({user}: {user: any}) => (
                 <TitleAndSubmission />
                 {
                 shouldShowActionButton(location.pathname)
-                    ? <HeaderActionButton user={{username: '@john'}} /> 
+                    ? <HeaderActionButton user={user} /> 
                     : ""
                 } 
             </header>

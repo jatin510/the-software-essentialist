@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, type ReactNode, Children } from 'react';
+import React, { createContext, useState, useContext, type ReactNode } from 'react';
 
 export interface UserData {
     username: string;
