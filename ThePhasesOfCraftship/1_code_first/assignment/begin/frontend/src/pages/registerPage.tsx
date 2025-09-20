@@ -12,7 +12,7 @@ import { useNavigate } from "react-router-dom";
 
 export const RegisterPage = () => {
     const { setIsLoading } = useSpinner();
-    const { setUser, user } = useUser();
+    const { setUser } = useUser();
     const navigate = useNavigate();
 
     const handleSubmitRegistrationForm = (input: RegistrationInput) => {

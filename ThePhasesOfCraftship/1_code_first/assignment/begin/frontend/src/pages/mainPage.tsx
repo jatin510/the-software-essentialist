@@ -1,28 +1,31 @@
 import React, { useEffect, useState } from "react";
 import { Layout } from "../components/layout";
 import { PostsList, type Post } from "../components/postList";
+import { api } from "../api/api";
+import { useSpinner } from "../context/spinnerContext";
 
 export const MainPage = () => {
-  // We'll load posts and all of that here later.
-    const posts: Array<Post> = [
-        {
-            title: 'abstraction',
-            dateCreated: '10.02.2024',
-            memberPostedBy: {
-                user: {
-                    username: 'ben'
-                },
-            },
-            comments: [],
-            votes: [
-                {
-                    id: 0,
-                    postId: 12,
-                    voteType: 'Upvote',
-                }
-            ],
-        }
-    ];
+  const [posts, setPosts] = useState<Array<Post>>([]);
+  const { setIsLoading } = useSpinner();
+  
+   useEffect(() => {
+    setIsLoading(true);
+    try {
+     api.posts.getPosts()
+        .then(payload => 
+          {
+           return payload.data.data.posts;
+          })
+        .then((response: Array<Post>) => {
+          setIsLoading(false);
+          setPosts(response);
+    });
+  } catch (err){
+    setIsLoading(false);
+    console.log(err);
+  }
+    return () => setIsLoading(false);
+  }, []);
 
  // <PostsViewSwitcher />
   return (

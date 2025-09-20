@@ -41,9 +41,6 @@ const HeaderActionButton = ({ user }: { user: UserData | null }) => (
     export const Header = ({}) => {
         const location = useLocation();
         const { user } = useUser();
-            console.log(user)
-
-
 
         return (
             <header id="header" className="flex align-center">
