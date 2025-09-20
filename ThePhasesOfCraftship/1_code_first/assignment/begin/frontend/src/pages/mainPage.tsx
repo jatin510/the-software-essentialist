@@ -14,9 +14,6 @@ export const MainPage = () => {
     try {
       let response = await api.posts.getPosts();
       setPosts(response.data.data.posts);
-      setIsLoading(false);
-
-
     } catch(err) {
       console.log(err);
     } finally {
