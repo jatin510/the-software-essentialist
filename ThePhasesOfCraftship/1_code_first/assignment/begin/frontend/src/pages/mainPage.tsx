@@ -7,23 +7,25 @@ import { useSpinner } from "../context/spinnerContext";
 export const MainPage = () => {
   const [posts, setPosts] = useState<Array<Post>>([]);
   const { setIsLoading } = useSpinner();
-  
-   useEffect(() => {
+
+
+  const loadPosts =  async () => {
     setIsLoading(true);
     try {
-     api.posts.getPosts()
-        .then(payload => 
-          {
-           return payload.data.data.posts;
-          })
-        .then((response: Array<Post>) => {
-          setIsLoading(false);
-          setPosts(response);
-    });
-  } catch (err){
-    setIsLoading(false);
-    console.log(err);
-  }
+      let response = await api.posts.getPosts();
+      setPosts(response.data.data.posts);
+      setIsLoading(false);
+
+
+    } catch(err) {
+      console.log(err);
+    } finally {
+      setIsLoading(false);
+    }
+  } 
+
+  useEffect(() => {
+    loadPosts();
     return () => setIsLoading(false);
   }, []);
 
